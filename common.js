@@ -6,7 +6,7 @@
 const CLINIC_CONFIG = {
   clinicName: "天下茶屋駅前クリニック",
   corpName: "医療法人社団適塾会",
-  directorName: "吉田 真也",
+  directorName: "伊東　友好",
   zipCode: "〒557-0041",
   address: "大阪府大阪市西成区岸里1-1-4",
   accessNote: "南海・大阪メトロ「天下茶屋駅」すぐ",
@@ -27,7 +27,11 @@ const CLINIC_CONFIG = {
   shoshinUrl: "#shoshin",     // 初診URL
   saisinUrl: "#saisin",       // 再診URL
   kenkoUrl: "#kenko-reserve", // 健診URL
-  vaccineUrl: "#vaccine-reserve" // ワクチンURL
+  vaccineUrl: "#vaccine-reserve", // ワクチンURL
+
+  // ★お知らせ用 GoogleスプレッドシートのCSV公開URL
+  // ※空欄（""）の場合は同階層の news.csv を読み込みます
+  newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDP-e2qg4jIVKhiEcHhfM3CHGKzyJdCCpxFBjNnJl9psjpOdzIr1Ck2vSSXNBy_F7iGuqPaSLOLN3B/pub?gid=0&single=true&output=csv"
 };
 
 /**
@@ -390,43 +394,50 @@ function initLegalTabs() {
   if (targetTab) { activateTab(targetTab); }
 }
 
-// 7. お知らせCSV読み込み
+// 7. お知らせCSV読み込み（Googleスプレッドシート公開CSV対応・カンマ/改行対応）
 function initNewsLoader() {
   const container = document.getElementById("news-list-container");
   if (!container) return;
 
-  fetch("news.csv")
+  const baseUrl = (CLINIC_CONFIG.newsCsvUrl && CLINIC_CONFIG.newsCsvUrl.trim() !== "")
+    ? CLINIC_CONFIG.newsCsvUrl.trim()
+    : "news.csv";
+
+  // キャッシュ対策（更新がすぐ反映されるようにする）
+  const separator = baseUrl.includes("?") ? "&" : "?";
+  const fetchUrl = `${baseUrl}${separator}_t=${Date.now()}`;
+
+  fetch(fetchUrl)
     .then(response => {
       if (!response.ok) throw new Error("CSV読み込み失敗");
       return response.text();
     })
     .then(csvText => {
-      const rows = csvText.split("\n");
+      const rows = parseCsv(csvText);
       let html = "";
 
       for (let i = 1; i < rows.length; i++) {
-        const row = rows[i].trim();
-        if (!row) continue;
+        const cols = rows[i];
+        if (!cols || cols.length === 0) continue;
 
-        const cols = row.split(",");
-        const date = cols[0] ? cols[0].replace(/"/g, "").trim() : "";
-        const category = cols[1] ? cols[1].replace(/"/g, "").trim() : "";
-        const text = cols[2] ? cols[2].replace(/"/g, "").trim() : "";
-        const url = cols[3] ? cols[3].replace(/"/g, "").trim() : "";
+        const date = (cols[0] || "").trim();
+        const category = (cols[1] || "").trim();
+        const text = (cols[2] || "").trim();
+        const url = (cols[3] || "").trim();
 
         if (!date || !text) continue;
 
         let tagClass = "news-tag";
         if (category === "重要") { tagClass += " important"; }
 
-        let textHtml = (url && url !== "#" && url !== "")
-          ? `<a href="${url}" class="news-text" style="color: inherit; text-decoration: underline;">${text}</a>`
-          : `<span class="news-text">${text}</span>`;
+        const textHtml = (url && url !== "#")
+          ? `<a href="${escapeHtml(url)}" class="news-text" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`
+          : `<span class="news-text">${escapeHtml(text)}</span>`;
 
         html += `
           <li>
-            <span class="news-date">${date}</span>
-            <span class="${tagClass}">${category}</span>
+            <span class="news-date">${escapeHtml(date)}</span>
+            <span class="${tagClass}">${escapeHtml(category)}</span>
             ${textHtml}
           </li>
         `;
@@ -438,4 +449,63 @@ function initNewsLoader() {
       console.error(error);
       container.innerHTML = '<li><span class="news-text" style="color: var(--danger);">お知らせの読み込みに失敗しました。</span></li>';
     });
+}
+
+// ダブルクォーテーション・カンマ・セル内改行に対応したCSVパーサー
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field);
+        field = "";
+      } else if (ch === "\r" && next === "\n") {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += ch;
+      }
+    }
+  }
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+// HTMLエスケープ（意図しないタグ崩れ・XSS対策）
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
