@@ -2,14 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>受診予定の方へ（持ち物・最終受付・予約ルール）｜天下茶屋駅前クリニック</title>
   <meta name="description" content="天下茶屋駅前クリニックの受診案内ページ。マイナ保険証の持ち物、初診・再診の最終受付時間、予約・キャンセルルール、発熱外来の受診フロー、AIカルテ作成補助のご案内。">
+  <link rel="canonical" href="https://tengachaya-ekimae-clinic.jp/guide.html" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 共通ヘッダー（common.jsにより上部ショートカット付きで自動描画されます） -->
+  <!-- 共通ヘッダー -->
   <div id="common-header"></div>
 
   <main>
@@ -35,29 +36,29 @@
     <section class="section">
       <div class="container">
 
-        <!-- ページ内目次（スタイリッシュな縦並びボタン仕様） -->
+        <!-- ページ内目次 -->
         <div class="toc-box">
-          <div class="toc-title" style="margin-bottom: 16px;">📌 目次（タップで各項目へジャンプします）</div>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <a href="#belongings" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 10px; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='var(--primary-dark)';">
+          <div class="toc-title">目次（タップで各項目へジャンプします）</div>
+          <div class="toc-list">
+            <a href="#belongings" class="toc-link">
               <span>1. ご持参いただく持ち物（マイナ保険証）</span>
-              <span style="font-size: 0.9rem;">›</span>
+              <span>›</span>
             </a>
-            <a href="#reception" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 10px; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='var(--primary-dark)';">
+            <a href="#reception" class="toc-link">
               <span>2. 初診・再診の最終受付時間</span>
-              <span style="font-size: 0.9rem;">›</span>
+              <span>›</span>
             </a>
-            <a href="#rules" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 10px; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='var(--primary-dark)';">
+            <a href="#rules" class="toc-link">
               <span>3. WEB予約・キャンセルルール</span>
-              <span style="font-size: 0.9rem;">›</span>
+              <span>›</span>
             </a>
-            <a href="#fever-flow" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 10px; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='var(--primary-dark)';">
+            <a href="#fever-flow" class="toc-link">
               <span>4. 発熱患者様の受診フロー</span>
-              <span style="font-size: 0.9rem;">›</span>
+              <span>›</span>
             </a>
-            <a href="#ai-chart" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 10px; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff';" onmouseout="this.style.background='#fff';this.style.color='var(--primary-dark)';">
+            <a href="#ai-chart" class="toc-link">
               <span>5. AIカルテ作成補助に関するご案内</span>
-              <span style="font-size: 0.9rem;">›</span>
+              <span>›</span>
             </a>
           </div>
         </div>
@@ -73,8 +74,8 @@
             <li>他の医療機関からの紹介状・診療情報提供書（お持ちの方）</li>
             <li>健康診断の結果票（健診後の二次検査の方）</li>
           </ul>
-          <div style="background: var(--primary-light); padding: 16px; border-radius: 8px;">
-            <strong>💡 マイナ保険証利用にご協力ください</strong><br>
+          <div style="background: var(--primary-light); padding: 16px; border-radius: var(--radius-sm);">
+            <strong>マイナ保険証利用にご協力ください</strong><br>
             当院はオンライン資格確認を行う体制を有しています。マイナ保険証を利用することで、過去の薬剤情報や特定健診情報を医師と共有でき、より正確で質の高い医療を受けることができます。
           </div>
         </div>
@@ -85,15 +86,15 @@
           <p style="margin-bottom: 16px;">
             当院では、患者さまに安全で確実な検査・診察を提供するため、診療時間に対して以下の通り最終受付時間を設けております。
           </p>
-          <div style="background: var(--bg-gray); padding: 20px; border-radius: 8px; margin-bottom: 16px;">
-            <div style="font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; font-size: 1.05rem;">
-              ⏰ 最終受付の締め切り時間
+          <div style="background: var(--bg-gray); padding: 20px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+            <div style="font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 1.02rem;">
+              最終受付の締め切り時間
             </div>
-            <ul style="padding-left: 20px; line-height: 1.8;">
-              <li><strong>再診の方：</strong>診療終了時間まで<br>
+            <ul style="padding-left: 20px; line-height: 1.85; list-style: disc;">
+              <li><strong>基本（再診など）：</strong>診療終了時刻まで<br>
                 <span style="font-size: 0.88rem; color: var(--text-muted);">（午前診は13:00まで / 午後診は18:00まで）</span>
               </li>
-              <li><strong>初診の方、ワクチン接種の方：</strong>診療終了時間の<strong>30分前</strong>まで<br>
+              <li><strong>ワクチン・発熱外来・初診の方：</strong>診療終了時刻の<strong>30分前</strong>まで<br>
                 <span style="font-size: 0.88rem; color: var(--text-muted);">（午前診は12:30まで / 午後診は17:30まで）</span>
               </li>
             </ul>
@@ -123,26 +124,26 @@
             発熱、咽頭痛、咳などの感染症症状がある方は、院内感染防止のため以下の手順でご受診をお願いしております。
           </p>
           <div class="grid-3" style="margin-top: 16px;">
-            <div style="background: var(--primary-light); padding: 20px; border-radius: 8px;">
-              <div style="font-weight: bold; color: var(--primary-dark); margin-bottom: 6px;">STEP 1</div>
-              <h4 style="font-size: 1rem; margin-bottom: 8px;">WEB予約・問診</h4>
+            <div style="background: var(--primary-light); padding: 20px; border-radius: var(--radius-sm);">
+              <div style="font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.1em;">STEP 01</div>
+              <h4 style="font-size: 1rem; margin-bottom: 8px; color: var(--primary);">WEB予約・問診</h4>
               <p style="font-size: 0.88rem; color: var(--text-muted);">ご来院前に必ずWEB予約をお取りいただき、WEB問診で症状の詳細をご入力ください。</p>
             </div>
-            <div style="background: var(--primary-light); padding: 20px; border-radius: 8px;">
-              <div style="font-weight: bold; color: var(--primary-dark); margin-bottom: 6px;">STEP 2</div>
-              <h4 style="font-size: 1rem; margin-bottom: 8px;">ご来院時のご連絡</h4>
+            <div style="background: var(--primary-light); padding: 20px; border-radius: var(--radius-sm);">
+              <div style="font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.1em;">STEP 02</div>
+              <h4 style="font-size: 1rem; margin-bottom: 8px; color: var(--primary);">ご来院時のご連絡</h4>
               <p style="font-size: 0.88rem; color: var(--text-muted);">ご到着されましたら、直接院内に入らず、まずはお電話（またはインターホン）にてお知らせください。</p>
             </div>
-            <div style="background: var(--primary-light); padding: 20px; border-radius: 8px;">
-              <div style="font-weight: bold; color: var(--primary-dark); margin-bottom: 6px;">STEP 3</div>
-              <h4 style="font-size: 1rem; margin-bottom: 8px;">検査・診察</h4>
+            <div style="background: var(--primary-light); padding: 20px; border-radius: var(--radius-sm);">
+              <div style="font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.1em;">STEP 03</div>
+              <h4 style="font-size: 1rem; margin-bottom: 8px; color: var(--primary);">検査・診察</h4>
               <p style="font-size: 0.88rem; color: var(--text-muted);">専用スペースまたはお部屋へご案内し、迅速検査および医師の診察・処方を行います。</p>
             </div>
           </div>
         </div>
 
         <!-- ⑤ AIカルテ作成補助に関するご案内 -->
-        <div id="ai-chart" class="content-block" style="border-left: 5px solid var(--sub-accent);">
+        <div id="ai-chart" class="content-block" style="border-left: 4px solid var(--sub-accent);">
           <h3 style="border-left-color: var(--sub-accent);">5. AIカルテ作成補助に関するご案内</h3>
           <p style="margin-bottom: 16px; line-height: 1.8;">
             当院では、医師が患者さまのお話に深く耳を傾け、診察に集中できる環境を整えるとともに、より正確な診療録（カルテ）を作成するため、<strong>AIを活用した診療録作成補助システム（音声録音および文字起こし処理）</strong>を導入しております。
@@ -158,7 +159,7 @@
     </section>
   </main>
 
-  <!-- 共通フッター（common.jsにより自動描画されます） -->
+  <!-- 共通フッター -->
   <div id="common-footer"></div>
 
   <script src="common.js"></script>

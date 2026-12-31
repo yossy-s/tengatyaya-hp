@@ -1,30 +1,32 @@
 @charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700&display=swap');
 
 /* ===================================================
    ★ カラー・基本変数の設定
+   --accent を変更すると全ページのWEB予約ボタン色が一括で変わります
 =================================================== */
 :root {
-  --primary: #127a62;        /* メイン：洗練されたメディカルグリーン */
-  --primary-dark: #0c5241;   /* メイン（濃） */
-  --primary-light: #e6f4f1;  /* メイン（薄）：背景アクセント */
-  --accent: #e67e22;         /* アクセント：WEB予約ボタン専用オレンジ */
-  --accent-dark: #cf6d17;
+  --primary: #0c5241;        /* メイン：ディープフォレストグリーン */
+  --primary-dark: #07382c;   /* メイン（濃） */
+  --primary-light: #eef4f2;  /* メイン（薄）：背景アクセント */
+  --accent: #b89758;         /* アクセント：シャンパンゴールド（WEB予約統一色） */
+  --accent-dark: #9e7f43;
   --sub-accent: #2b6cb0;     /* 補助アクセント（AIカルテ等） */
   --text-main: #2d3748;      /* 基本文字色 */
   --text-muted: #64748b;     /* 補足文字色 */
-  --bg-body: #f8fafc;        /* 全体背景：ごく薄いオフホワイト */
+  --bg-body: #fafaf8;        /* 全体背景：上品なオフホワイト */
   --bg-surface: #ffffff;     /* カード等の白背景 */
-  --bg-gray: #f1f5f9;        /* セクション切り替え用の薄グレー */
-  --border-color: #e2e8f0;
-  --danger: #d94646;         /* 落ち着いた警告レッド */
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.1);
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --bg-gray: #f4f3ef;        /* セクション切り替え用の薄ベージュグレー */
+  --border-color: #e2e0d8;   /* 極細ヘアライン */
+  --danger: #c53030;         /* 落ち着いた警告レッド */
+  --shadow-sm: 0 2px 10px rgba(12, 82, 65, 0.03);
+  --shadow-md: 0 8px 24px rgba(12, 82, 65, 0.06);
+  --shadow-lg: 0 16px 36px rgba(12, 82, 65, 0.1);
+  --radius-sm: 3px;          /* 高級感のあるシャープな角丸 */
+  --radius-md: 4px;
+  --radius-lg: 4px;
   --max-width: 1160px;
-  --header-height: 90px;
+  --header-height: 82px;
 }
 
 /* ===================================================
@@ -48,9 +50,13 @@ body {
   color: var(--text-main);
   background-color: var(--bg-body);
   line-height: 1.85;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1, h2, .section-title, .page-hero-title, .director-heading, .hero-editorial-title {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 
 a {
@@ -61,7 +67,7 @@ a {
 }
 
 a:hover {
-  color: var(--primary-dark);
+  color: var(--accent-dark);
 }
 
 button {
@@ -93,17 +99,44 @@ img {
   background-color: var(--bg-gray);
 }
 
-/* セクション見出し */
+/* セクション見出し（インライン横並び・エディトリアル風） */
+.section-header-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.section-header-inline .section-subtitle {
+  margin-bottom: 0;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+}
+
+.section-header-inline .section-title-sm {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.25rem;
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-left: 1px solid var(--border-color);
+  padding-left: 14px;
+}
+
+/* 従来の中央見出し */
 .section-header {
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 
 .section-title {
-  font-size: 1.95rem;
-  font-weight: 800;
-  color: var(--primary-dark);
-  letter-spacing: 0.04em;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.08em;
   display: inline-block;
   position: relative;
   padding-bottom: 14px;
@@ -115,56 +148,54 @@ img {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 52px;
-  height: 3px;
-  background-color: var(--primary);
-  border-radius: 2px;
+  width: 44px;
+  height: 1px;
+  background-color: var(--accent);
 }
 
 .section-subtitle {
   display: block;
-  font-size: 0.8rem;
-  color: var(--primary);
+  font-size: 0.78rem;
+  color: var(--accent);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   margin-bottom: 6px;
   text-transform: uppercase;
 }
 
 /* ===================================================
-   各ページ上部（ページヒーロー）
+   下層ページ上部（ページヒーロー）
 =================================================== */
 .page-hero {
   position: relative;
   background-color: var(--primary-dark);
-  background-image: linear-gradient(rgba(12, 82, 65, 0.55), rgba(12, 82, 65, 0.55)), url('images/moyou.jpg');
+  background-image: linear-gradient(rgba(7, 56, 44, 0.62), rgba(7, 56, 44, 0.62)), url('images/moyou.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   color: #fff;
-  padding: 60px 0;
+  padding: 64px 0;
   text-align: center;
 }
 
 .page-hero-title {
   font-size: 2.1rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 10px;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 0.08em;
 }
 
 .page-hero-lead {
-  color: rgba(255, 255, 255, 0.94);
-  font-size: 0.98rem;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
 }
 
 /* パンくずリスト */
 .breadcrumb {
   background-color: var(--bg-surface);
   padding: 12px 0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -182,17 +213,17 @@ img {
 }
 
 /* ===================================================
-   リッチヘッダー＆ナビゲーション（CSS制御でチラつき防止）
+   ヘッダー＆ナビゲーション（PC：TEL＋予約 / スマホ：ロゴ＋≡）
 =================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
-  min-height: var(--header-height);
+  border-bottom: 1px solid var(--border-color);
+  height: var(--header-height);
   display: flex;
   align-items: center;
 }
@@ -200,19 +231,12 @@ img {
 .header-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 8px 20px;
+  padding: 0 24px;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.header-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  gap: 12px;
+  gap: 16px;
 }
 
 .site-logo a {
@@ -228,7 +252,7 @@ img {
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: 2px;
   display: block;
 }
 
@@ -239,19 +263,22 @@ img {
 }
 
 .logo-sub {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
+  letter-spacing: 0.04em;
 }
 
 .logo-main {
-  font-size: 1.28rem;
-  font-weight: 800;
-  color: var(--primary-dark);
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--primary);
   line-height: 1.25;
   white-space: nowrap;
+  letter-spacing: 0.06em;
 }
 
 .header-nav {
@@ -263,7 +290,7 @@ img {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .nav-item {
@@ -272,18 +299,25 @@ img {
 
 .nav-link {
   display: block;
-  padding: 8px 12px;
+  padding: 8px 10px;
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.88rem;
-  border-radius: 8px;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: var(--primary);
-  background-color: var(--primary-light);
+}
+
+.nav-link.active::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--accent);
+  margin-top: 2px;
 }
 
 .dropdown-menu {
@@ -293,12 +327,11 @@ img {
   background: var(--bg-surface);
   min-width: 220px;
   box-shadow: var(--shadow-lg);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(226, 232, 240, 0.7);
-  padding: 10px 0;
+  border: 1px solid var(--border-color);
+  padding: 8px 0;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translateY(6px);
   transition: all 0.25s ease;
   z-index: 100;
 }
@@ -313,7 +346,7 @@ img {
 .dropdown-menu li a {
   display: block;
   padding: 10px 18px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-main);
   font-weight: 500;
   white-space: nowrap;
@@ -321,105 +354,118 @@ img {
 
 .dropdown-menu li a:hover {
   background-color: var(--primary-light);
-  color: var(--primary-dark);
-  font-weight: 700;
+  color: var(--primary);
 }
 
 .header-cta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
   flex-shrink: 0;
 }
 
-/* スマホ用クイックアイコンナビ（PCでは非表示） */
-.mobile-quick-nav {
-  display: none;
-  gap: 8px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-color);
-  margin-top: 8px;
+.header-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
-.mobile-quick-nav::-webkit-scrollbar {
+.header-tel svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+/* スマホ用ハンバーガーメニューボタン（PCでは非表示） */
+.header-menu-btn {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
 }
 
-.mobile-quick-nav a {
-  font-size: 0.78rem;
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  flex-shrink: 0;
+.header-menu-btn svg {
+  width: 26px;
+  height: 26px;
 }
 
-/* ボタン共通 */
+/* ===================================================
+   ボタン共通（WEB予約は --accent シャンパンゴールド統一）
+=================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 11px 22px;
-  border-radius: 50px;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.9rem;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   text-align: center;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
   white-space: nowrap;
 }
 
 .btn-reserve {
   background-color: var(--accent);
+  border-color: var(--accent);
   color: #fff !important;
 }
 
 .btn-reserve:hover {
   background-color: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(230, 126, 34, 0.28);
+  border-color: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(184, 151, 88, 0.28);
+}
+
+.btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.78);
+  color: #fff !important;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
 }
 
 .btn-primary {
   background-color: var(--primary);
+  border-color: var(--primary);
   color: #fff !important;
 }
 
 .btn-primary:hover {
   background-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(18, 122, 98, 0.25);
+  transform: translateY(-1px);
 }
 
 /* ===================================================
-   トップページ ヒーロー
+   トップページ：フルワイド・エディトリアルヒーロー
 =================================================== */
-.hero-container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 36px 24px 20px;
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 32px;
-  align-items: stretch;
-}
-
-.hero-slideshow-box {
+.hero-editorial {
   position: relative;
   width: 100%;
-  min-height: 390px;
-  border-radius: var(--radius-lg);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  background-color: #e2e8f0;
-  box-shadow: var(--shadow-md);
+  background-color: var(--primary-dark);
 }
 
 .hero-bg-slider {
@@ -434,74 +480,253 @@ img {
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transition: opacity 1.2s ease-in-out;
+  transition: opacity 1.4s ease-in-out;
 }
 
 .hero-slide.is-active {
   opacity: 1;
 }
 
-.hero-info-box {
-  background: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-md);
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(10, 32, 26, 0.76) 0%, rgba(10, 32, 26, 0.42) 55%, rgba(10, 32, 26, 0.22) 100%);
+}
+
+.hero-editorial-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 24px;
+  color: #fff;
+}
+
+.hero-editorial-title {
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-editorial-sub {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.hero-btn-group {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.hero-card-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--primary-dark);
-  margin-bottom: 14px;
+/* ===================================================
+   トップページ：スリム NOTICE（お知らせ）バー
+=================================================== */
+.notice-bar-section {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 18px 0;
 }
 
-/* トップページ 誘導カード */
+.notice-bar-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.notice-bar-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.notice-bar-list-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.news-list {
+  max-height: 112px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.news-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.news-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.news-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 4px 0;
+}
+
+.news-list li + li {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.news-date {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  min-width: 90px;
+}
+
+.news-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  border-radius: 2px;
+  background-color: #fff;
+}
+
+.news-tag.important {
+  border-color: var(--accent);
+  background-color: #fcfaf4;
+  color: var(--accent-dark);
+}
+
+.news-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* ===================================================
+   トップページ：診療時間・連絡先セクション
+=================================================== */
+.clinic-info-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 36px;
+}
+
+.clinic-contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.clinic-contact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-body);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.clinic-contact-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-surface);
+}
+
+.clinic-contact-card svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.clinic-contact-main {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.clinic-contact-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* トップページ：4つの案内カード（単色SVGラインアイコン） */
 .nav-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
 .nav-card {
   background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
+  padding: 28px 20px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
+  gap: 12px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nav-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  border-color: var(--accent);
   box-shadow: var(--shadow-md);
 }
 
 .nav-card-icon {
-  font-size: 1.9rem;
-  background: var(--primary-light);
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+}
+
+.nav-card-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.5;
 }
 
 .nav-card h3 {
-  font-size: 1.03rem;
-  color: var(--primary-dark);
-  margin-bottom: 4px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.05rem;
+  color: var(--primary);
   font-weight: 700;
+  margin-bottom: 2px;
 }
 
 .nav-card p {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -512,21 +737,21 @@ img {
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 
 .card-icon {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   background: var(--primary-light);
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -539,8 +764,8 @@ img {
 .schedule-table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
 }
 
 .schedule-table {
@@ -552,26 +777,33 @@ img {
 
 .schedule-table th,
 .schedule-table td {
-  border: 1px solid var(--border-color);
-  padding: 14px 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 10px;
+}
+
+.schedule-table tr:last-child th,
+.schedule-table tr:last-child td {
+  border-bottom: none;
 }
 
 .schedule-table thead th {
-  background-color: var(--primary);
-  color: #fff;
+  background-color: var(--bg-body);
+  color: var(--primary);
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
 }
 
 .schedule-table tbody th {
-  background-color: var(--primary-light);
-  color: var(--primary-dark);
-  font-weight: 700;
-  width: 26%;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-weight: 500;
+  width: 24%;
+  white-space: nowrap;
 }
 
 .schedule-open {
   color: var(--primary);
+  font-size: 1.05rem;
   font-weight: 800;
 }
 
@@ -580,20 +812,19 @@ img {
 }
 
 .schedule-note {
-  margin-top: 18px;
+  margin-top: 16px;
   background: var(--bg-gray);
-  border-left: 4px solid var(--primary);
-  padding: 16px 20px;
-  border-radius: 0 10px 10px 0;
-  font-size: 0.92rem;
-  line-height: 1.8;
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 
 /* 経歴テーブル（staff.html） */
 .career-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
 }
 
 .career-table tr {
@@ -607,7 +838,7 @@ img {
 .career-table th {
   text-align: left;
   padding: 11px 12px 11px 0;
-  color: var(--primary-dark);
+  color: var(--primary);
   font-weight: 700;
   white-space: nowrap;
   vertical-align: top;
@@ -624,24 +855,25 @@ img {
 =================================================== */
 .content-block {
   background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 40px;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow-sm);
+  padding: 36px;
+  margin-bottom: 28px;
 }
 
 .content-block h3 {
-  font-size: 1.36rem;
-  color: var(--primary-dark);
-  border-left: 5px solid var(--primary);
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.32rem;
+  color: var(--primary);
+  border-left: 4px solid var(--accent);
   padding-left: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   line-height: 1.4;
 }
 
 .check-list li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 22px;
   margin-bottom: 10px;
   font-weight: 500;
 }
@@ -650,30 +882,30 @@ img {
   content: "✔";
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--accent);
   font-weight: bold;
 }
 
 /* ページ内目次（guide.html） */
 .toc-box {
   background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 28px;
   margin-bottom: 36px;
-  box-shadow: var(--shadow-sm);
 }
 
 .toc-title {
-  font-weight: 800;
-  color: var(--primary-dark);
+  font-weight: 700;
+  color: var(--primary);
   margin-bottom: 14px;
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .toc-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .toc-link {
@@ -681,24 +913,26 @@ img {
   align-items: center;
   justify-content: space-between;
   background: var(--bg-body);
+  border: 1px solid var(--border-color);
   padding: 14px 18px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--primary);
   transition: all 0.2s ease;
 }
 
 .toc-link:hover {
   background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
 }
 
 /* Googleマップ */
 .map-wrap {
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
 }
 
 .map-wrap iframe {
@@ -712,26 +946,28 @@ img {
 /* 院長挨拶メッセージ（写真なし体裁） */
 .director-heading {
   font-size: 1.5rem;
-  color: var(--primary-dark);
+  color: var(--primary);
   margin-bottom: 18px;
-  line-height: 1.5;
-  font-weight: 800;
+  line-height: 1.55;
+  font-weight: 700;
 }
 
 .director-subheading {
-  font-size: 1.12rem;
-  color: var(--primary-dark);
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.15rem;
+  color: var(--primary);
   margin: 26px 0 10px;
   padding-bottom: 6px;
-  border-bottom: 2px solid var(--primary-light);
+  border-bottom: 1px solid var(--accent);
   font-weight: 700;
 }
 
 .director-sign {
-  font-weight: 800;
-  color: var(--primary-dark);
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  color: var(--primary);
   text-align: right;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   margin-top: 24px;
 }
 
@@ -741,41 +977,40 @@ img {
 .legal-tabs-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   justify-content: center;
   margin-bottom: 28px;
 }
 
 .legal-tab-btn {
-  padding: 10px 20px;
-  border: none;
+  padding: 10px 18px;
+  border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
 }
 
 .legal-tab-btn:hover {
+  border-color: var(--primary);
   color: var(--primary);
-  box-shadow: var(--shadow-md);
 }
 
 .legal-tab-btn.is-active {
   background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(18, 122, 98, 0.22);
 }
 
 .legal-tab-panel {
   display: none;
   background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 40px;
-  box-shadow: var(--shadow-sm);
 }
 
 .legal-tab-panel.is-active {
@@ -783,9 +1018,10 @@ img {
 }
 
 .legal-tab-panel h3 {
+  font-family: "Shippori Mincho", serif;
   font-size: 1.35rem;
-  color: var(--primary-dark);
-  border-left: 5px solid var(--primary);
+  color: var(--primary);
+  border-left: 4px solid var(--accent);
   padding-left: 14px;
   margin-bottom: 24px;
 }
@@ -804,7 +1040,7 @@ img {
 
 .legal-item h4 {
   font-size: 1rem;
-  color: var(--primary-dark);
+  color: var(--primary);
   margin-bottom: 6px;
   font-weight: 700;
 }
@@ -816,84 +1052,10 @@ img {
 }
 
 /* ===================================================
-   お知らせボックス（縦幅制限＋スクロールバー対応）
-=================================================== */
-.news-box {
-  background: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-sm);
-}
-
-.news-list {
-  max-height: 260px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-right: 10px;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
-}
-
-.news-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.news-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.news-list::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
-  border-radius: 999px;
-}
-
-.news-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px 16px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.news-list li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.news-date {
-  font-weight: 700;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-  min-width: 96px;
-}
-
-.news-tag {
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background-color: var(--primary-light);
-  color: var(--primary-dark);
-}
-
-.news-tag.important {
-  background-color: #fee2e2;
-  color: var(--danger);
-}
-
-.news-text {
-  flex: 1;
-  min-width: 220px;
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-/* ===================================================
-   フッター
+   フッター（PC版）
 =================================================== */
 .site-footer {
-  background-color: #0c382f;
+  background-color: var(--primary-dark);
   color: #e2f1ed;
   padding: 60px 0 36px;
   margin-top: 64px;
@@ -907,10 +1069,12 @@ img {
 }
 
 .footer-title {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.38rem;
+  font-weight: 700;
   color: #fff;
   margin-bottom: 10px;
+  letter-spacing: 0.06em;
 }
 
 .footer-links li {
@@ -919,25 +1083,25 @@ img {
 
 .footer-links a {
   color: #b8ded3;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 400;
 }
 
 .footer-links a:hover {
-  color: #fff;
+  color: var(--accent);
   text-decoration: underline;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 24px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #8bbfae;
 }
 
 /* ===================================================
-   スマホ用 下部固定バー（iOS Safariセーフエリア対応）
+   スマホ用 下部固定バー（WEB予約は --accent 統一）
 =================================================== */
 .mobile-fixed-bar-3 {
   display: none;
@@ -958,21 +1122,23 @@ img {
   align-items: center;
   justify-content: center;
   height: 64px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: #fff !important;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  gap: 3px;
+}
+
+.mobile-bar-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .mobile-bar-tel { background-color: var(--primary); }
-.mobile-bar-menu { background-color: #334155; }
+.mobile-bar-menu { background-color: #1e292b; }
 .mobile-bar-reserve { background-color: var(--accent); }
-
-.mobile-bar-icon {
-  font-size: 1.2rem;
-  margin-bottom: 2px;
-}
 
 /* ===================================================
    予約ナビモーダル用 スタイリッシュボタン
@@ -985,30 +1151,27 @@ img {
   padding: 16px 20px !important;
   background-color: var(--bg-surface) !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: var(--radius-md) !important;
+  border-radius: var(--radius-sm) !important;
   font-weight: 700 !important;
-  font-size: 1rem !important;
+  font-size: 0.98rem !important;
   color: var(--text-main) !important;
   text-align: left !important;
   cursor: pointer !important;
   transition: all 0.2s ease !important;
-  box-shadow: var(--shadow-sm) !important;
 }
 
 .navi-option-btn::after {
   content: "›";
   font-size: 1.2rem;
-  color: var(--primary);
+  color: var(--accent);
   font-weight: bold;
   transition: transform 0.2s ease;
 }
 
 .navi-option-btn:hover {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+  background-color: var(--primary) !important;
   border-color: var(--primary) !important;
   color: #ffffff !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 18px rgba(18, 122, 98, 0.2) !important;
 }
 
 .navi-option-btn:hover::after {
@@ -1018,8 +1181,8 @@ img {
 
 .navi-option-btn.primary {
   background-color: var(--primary-light) !important;
-  border-color: #a3d9cd !important;
-  color: var(--primary-dark) !important;
+  border-color: #b7cfc7 !important;
+  color: var(--primary) !important;
 }
 
 /* ===================================================
@@ -1027,7 +1190,7 @@ img {
 =================================================== */
 @media (max-width: 960px) {
   :root {
-    --header-height: 98px;
+    --header-height: 68px;
   }
 
   body {
@@ -1037,15 +1200,19 @@ img {
   }
 
   .header-inner {
-    padding: 8px 14px;
+    padding: 0 14px;
   }
 
   .logo-main {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 
   .logo-sub {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
+  }
+
+  .site-logo img {
+    height: 34px;
   }
 
   .header-nav,
@@ -1053,22 +1220,67 @@ img {
     display: none;
   }
 
-  .mobile-quick-nav {
+  .header-menu-btn {
     display: flex;
   }
 
-  .hero-container {
+  .hero-editorial {
+    min-height: 390px;
+  }
+
+  .hero-editorial-inner {
+    padding: 40px 18px;
+  }
+
+  .hero-editorial-title {
+    font-size: 1.68rem;
+  }
+
+  .hero-editorial-sub {
+    font-size: 0.88rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-btn-group .btn {
+    width: 100%;
+    padding: 13px 16px;
+  }
+
+  .notice-bar-inner {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .clinic-info-box {
+    padding: 20px 14px;
+  }
+
+  .clinic-contact-row {
     grid-template-columns: 1fr;
-    padding: 16px 16px 10px;
-    gap: 18px;
+    gap: 10px;
   }
 
-  .hero-slideshow-box {
-    min-height: 240px;
+  .nav-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
-  .hero-info-box {
-    padding: 22px 18px;
+  .nav-card {
+    padding: 18px 12px;
+    gap: 8px;
+  }
+
+  .nav-card-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-card h3 {
+    font-size: 0.94rem;
+  }
+
+  .nav-card p {
+    font-size: 0.74rem;
   }
 
   .grid-3,
@@ -1118,18 +1330,6 @@ img {
     padding: 8px 14px;
   }
 
-  .news-box {
-    padding: 20px 16px;
-  }
-
-  .news-list {
-    max-height: 240px;
-  }
-
-  .news-text {
-    min-width: 100%;
-  }
-
   /* スマホ版では最下部の深緑フッターを非表示（メニューから遷移可能なため） */
   .site-footer {
     display: none;
@@ -1141,5 +1341,15 @@ img {
 
   .director-heading {
     font-size: 1.25rem;
+  }
+
+  .schedule-table th,
+  .schedule-table td {
+    padding: 11px 5px;
+    font-size: 0.8rem;
+  }
+
+  .schedule-table tbody th {
+    font-size: 0.74rem;
   }
 }

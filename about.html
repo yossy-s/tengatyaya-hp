@@ -2,14 +2,15 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>クリニックについて・院内ギャラリー・法定掲示｜天下茶屋駅前クリニック</title>
   <meta name="description" content="天下茶屋駅前クリニックの院内風景・医療機器ギャラリー、および施設基準・医療情報取得加算・特商法表記・プライバシーポリシー・利用規約・AIカルテ案内などの法定掲示を掲載。">
+  <link rel="canonical" href="https://tengachaya-ekimae-clinic.jp/about.html" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 共通ヘッダー（common.jsにより上部ショートカット付きで自動描画されます） -->
+  <!-- 共通ヘッダー -->
   <div id="common-header"></div>
 
   <main>
@@ -35,46 +36,41 @@
     <section class="section">
       <div class="container">
 
-        <!-- =====================================================
-             1. 院内風景・医療機器ギャラリー
-        ====================================================== -->
-        <div id="gallery" class="content-block" style="margin-bottom: 56px;">
+        <!-- 1. 院内風景・医療機器ギャラリー -->
+        <div id="gallery" class="content-block" style="margin-bottom: 48px;">
           <h3>院内風景および検査機器のご案内</h3>
           <p style="margin-bottom: 24px;">
             患者さまにリラックスしてご来院いただけるよう、清潔で明るい院内環境を整えております。また、迅速な診断を行うための各種医療機器を導入しています。
           </p>
 
-          <!-- ギャラリー用グリッド -->
           <div class="grid-3">
             <div>
-              <div style="margin-bottom: 10px; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+              <div style="margin-bottom: 10px; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
                 <img src="images/reception.jpg" alt="受付・待合室" style="width: 100%; height: 220px; object-fit: cover; display: block;">
               </div>
-              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); text-align: center;">受付・待合スペース</p>
+              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary); text-align: center;">受付・待合スペース</p>
               <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">開放感があり、ゆったりとお待ちいただける明るい待合室です。</p>
             </div>
 
             <div>
-              <div style="margin-bottom: 10px; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+              <div style="margin-bottom: 10px; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
                 <img src="images/consultation.jpg" alt="診察室" style="width: 100%; height: 220px; object-fit: cover; display: block;">
               </div>
-              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); text-align: center;">診察室</p>
+              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary); text-align: center;">診察室</p>
               <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">お悩みを安心してお話しいただける落ち着いた個室の診察室です。</p>
             </div>
 
             <div>
-              <div style="margin-bottom: 10px; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+              <div style="margin-bottom: 10px; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
                 <img src="images/equipment.jpg" alt="検査機器・処置室" style="width: 100%; height: 220px; object-fit: cover; display: block;">
               </div>
-              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); text-align: center;">検査機器・処置室</p>
+              <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary); text-align: center;">検査機器・処置室</p>
               <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">迅速検査機器や心電図、レントゲン装置などを完備しています。</p>
             </div>
           </div>
         </div>
 
-        <!-- =====================================================
-             2. 法定掲示・規約類（タブ切り替えUI）
-        ====================================================== -->
+        <!-- 2. 法定掲示・規約類（タブ切り替えUI） -->
         <div id="legal">
           <div class="section-header" style="margin-bottom: 24px;">
             <span class="section-subtitle">LEGAL &amp; NOTICES</span>
@@ -84,7 +80,6 @@
             医療法・保険診療の施設基準および各種規約に関する重要なお知らせです。以下のタブをクリックしてご覧ください。
           </p>
 
-          <!-- タブボタン群 -->
           <div class="legal-tabs-nav">
             <button class="legal-tab-btn is-active" data-tab="shisetsu">① 施設基準・掲示</button>
             <button class="legal-tab-btn" data-tab="tokushoho">② 特商法に基づく表記</button>
@@ -96,7 +91,7 @@
           <!-- タブパネル①：施設基準・掲示 -->
           <div class="legal-tab-panel is-active" id="panel-shisetsu">
             <h3>① 施設基準・各種掲示</h3>
-            
+
             <div class="legal-item">
               <h4>■医療情報取得加算</h4>
               <p>※オンライン資格確認を行う体制を有しています。</p>
@@ -162,7 +157,7 @@
             </div>
             <div class="legal-item">
               <h4>運営責任者名</h4>
-              <p>院長 吉田 真也</p>
+              <p>理事長 岸野 文一郎</p>
             </div>
             <div class="legal-item">
               <h4>所在地</h4>
@@ -215,7 +210,7 @@
     </section>
   </main>
 
-  <!-- 共通フッター（common.jsにより自動描画されます） -->
+  <!-- 共通フッター -->
   <div id="common-footer"></div>
 
   <script src="common.js"></script>
