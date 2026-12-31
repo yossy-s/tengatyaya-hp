@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
-  
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
   <!-- 基本SEO設定 -->
   <title>天下茶屋駅前クリニック｜大阪市西成区の内科・呼吸器内科</title>
   <meta name="description" content="南海・大阪メトロ「天下茶屋駅」すぐの天下茶屋駅前クリニック（医療法人社団適塾会）。呼吸器専門医による呼吸器内科診療をはじめ、高血圧・糖尿病・脂質異常症などの生活習慣病、一般内科外来、発熱外来に対応。WEB予約・マイナ保険証対応。" />
   <link rel="canonical" href="https://tengachaya-ekimae-clinic.jp/" />
 
-  <!-- OGP（SNS・LINE等でURLを共有した時の表示設定） -->
+  <!-- OGP -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tengachaya-ekimae-clinic.jp/" />
   <meta property="og:title" content="天下茶屋駅前クリニック｜大阪市西成区の内科・呼吸器内科" />
@@ -19,45 +18,8 @@
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:image" content="https://tengachaya-ekimae-clinic.jp/images/logo.png" />
 
-  <!-- X（旧Twitter）用カード設定 -->
   <meta name="twitter:card" content="summary" />
-
   <link rel="stylesheet" href="style.css">
-  <style>
-    .hero-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 32px 24px 20px;
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 32px;
-      align-items: stretch;
-    }
-    .hero-slideshow-box {
-      position: relative;
-      width: 100%;
-      min-height: 380px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background-color: #ffffff;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-bg-slider {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 1 !important;
-    }
-    .hero-slide {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out;
-    }
-    .hero-slide.is-active { opacity: 1; }
-    .hero-info-box {
-      background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
-    }
-    @media (max-width: 960px) {
-      .hero-container { grid-template-columns: 1fr; padding: 16px 16px 10px; gap: 20px; }
-      .hero-slideshow-box { min-height: 260px; }
-    }
-  </style>
 </head>
 <body>
 
@@ -65,7 +27,7 @@
   <div id="common-header"></div>
 
   <main>
-    <!-- メインビジュアル（画像部分） -->
+    <!-- メインビジュアル -->
     <div class="hero-container">
       <div class="hero-slideshow-box">
         <div class="hero-bg-slider" id="hero-slider">
@@ -75,12 +37,12 @@
         </div>
       </div>
 
-      <!-- 右側のサイドエリア（スマホでは画像の下に配置されます） -->
+      <!-- 診療時間・受付 -->
       <div class="hero-info-box">
-        <div class="hero-card-title" style="margin-bottom: 12px;">🕒 診療時間・受付</div>
-        
+        <div class="hero-card-title">🕒 診療時間・受付</div>
+
         <div class="schedule-table-wrap" style="margin-bottom: 12px;">
-          <table class="schedule-table" style="font-size: 0.8rem;">
+          <table class="schedule-table" style="font-size: 0.82rem;">
             <thead>
               <tr>
                 <th style="padding: 8px 4px;">時間</th>
@@ -95,7 +57,7 @@
             </thead>
             <tbody>
               <tr>
-                <th style="padding: 8px 4px; font-size: 0.75rem;">午前<br>9-13</th>
+                <th style="padding: 8px 4px; font-size: 0.72rem; white-space: nowrap;">午前<br>9:00〜13:00</th>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
@@ -105,7 +67,7 @@
                 <td class="schedule-closed" style="padding: 6px 2px;">ー</td>
               </tr>
               <tr>
-                <th style="padding: 8px 4px; font-size: 0.75rem;">午後<br>15-18</th>
+                <th style="padding: 8px 4px; font-size: 0.72rem; white-space: nowrap;">午後<br>15:00〜18:00</th>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
                 <td class="schedule-open" style="padding: 6px 2px;">●</td>
@@ -118,72 +80,24 @@
           </table>
         </div>
 
-        <div style="font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); margin-bottom: 12px;">
+        <div style="font-size: 0.84rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 14px;">
           ※予約優先制（初診の方はWEB予約をご利用ください）<br>
-          <strong style="color: var(--danger);">※最終受付は診療時間通りとなります。</strong>
+          <strong style="color: var(--danger);">※最終受付は診療終了時刻まで（ワクチン・発熱外来・初診は30分前まで）</strong>
         </div>
 
-        <!-- 予約ナビ起動ボタン -->
         <div style="margin-bottom: 14px;">
           <a href="#" class="btn btn-reserve js-open-reserve-navi" style="width: 100%; padding: 12px 0; font-size: 1rem;">📅 WEB予約はこちら</a>
         </div>
 
-        <div style="font-size: 0.88rem; border-top: 1px dashed var(--border-color); padding-top: 10px;">
-          📞 お電話：<strong class="js-tel-text">06-XXXX-XXXX</strong><br>
-          📍 所在地：大阪市西成区岸里1-1-4
+        <div style="font-size: 0.88rem; border-top: 1px dashed var(--border-color); padding-top: 10px; line-height: 1.8;">
+          📞 お電話：<a href="tel:06XXXXXXXX" class="js-tel-link" style="text-decoration: underline; font-weight: 700;"><strong class="js-tel-text">06-XXXX-XXXX</strong></a><br>
+          📍 所在地：<a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%88%90%E5%8C%BA%E5%B2%B8%E9%87%8C1-1-4" target="_blank" rel="noopener" style="text-decoration: underline; font-weight: 700;">大阪市西成区岸里1-1-4</a>
         </div>
       </div>
     </div>
 
-    <!-- =====================================================
-         各ページへの誘導カード（バナー）セクション新設
-    ====================================================== -->
-    <section class="section" style="padding-top: 20px; padding-bottom: 20px;">
-      <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-          
-          <!-- 1. 院長・スタッフ紹介カード -->
-          <a href="staff.html" style="background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; transition: transform 0.2s, border-color 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border-color)';">
-            <div style="font-size: 2.2rem; background: var(--primary-light); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">👨‍⚕️</div>
-            <div>
-              <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 4px; font-weight: 800;">院長・スタッフ紹介</h3>
-              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">呼吸器専門医によるご挨拶や、スタッフの体制をご紹介 ›</p>
-            </div>
-          </a>
-
-          <!-- 2. 診療内容カード -->
-          <a href="service.html" style="background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; transition: transform 0.2s, border-color 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border-color)';">
-            <div style="font-size: 2.2rem; background: var(--primary-light); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">🩺</div>
-            <div>
-              <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 4px; font-weight: 800;">診療内容のご案内</h3>
-              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">発熱外来・生活習慣病・呼吸器内科・健診などに対応 ›</p>
-            </div>
-          </a>
-
-          <!-- 3. 受診予定の方へカード -->
-          <a href="guide.html" style="background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; transition: transform 0.2s, border-color 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border-color)';">
-            <div style="font-size: 2.2rem; background: var(--primary-light); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📋</div>
-            <div>
-              <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 4px; font-weight: 800;">受診予定の方へ</h3>
-              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">マイナ保険証の持ち物や、最終受付時間・予約ルール ›</p>
-            </div>
-          </a>
-
-          <!-- 4. アクセス・診療時間カード -->
-          <a href="access.html" style="background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; transition: transform 0.2s, border-color 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--primary)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border-color)';">
-            <div style="font-size: 2.2rem; background: var(--primary-light); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📍</div>
-            <div>
-              <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 4px; font-weight: 800;">アクセス・診療時間</h3>
-              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">天下茶屋駅すぐの所在地、詳細なスケジュール表 ›</p>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
     <!-- お知らせ一覧 -->
-    <section class="section" style="padding-top: 20px; padding-bottom: 30px;">
+    <section class="section" style="padding-top: 20px; padding-bottom: 24px;">
       <div class="container">
         <div class="section-header" style="margin-bottom: 24px;">
           <span class="section-subtitle">NEWS &amp; INFORMATION</span>
@@ -197,8 +111,47 @@
       </div>
     </section>
 
+    <!-- 各ページへの誘導カード -->
+    <section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+      <div class="container">
+        <div class="nav-card-grid">
+          <a href="staff.html" class="nav-card">
+            <div class="nav-card-icon">👨‍⚕️</div>
+            <div>
+              <h3>院長・スタッフ紹介</h3>
+              <p>呼吸器専門医によるご挨拶や、スタッフの体制をご紹介 ›</p>
+            </div>
+          </a>
+
+          <a href="service.html" class="nav-card">
+            <div class="nav-card-icon">🩺</div>
+            <div>
+              <h3>診療内容のご案内</h3>
+              <p>発熱外来・生活習慣病・呼吸器内科・健診などに対応 ›</p>
+            </div>
+          </a>
+
+          <a href="guide.html" class="nav-card">
+            <div class="nav-card-icon">📋</div>
+            <div>
+              <h3>受診予定の方へ</h3>
+              <p>マイナ保険証の持ち物や、最終受付時間・予約ルール ›</p>
+            </div>
+          </a>
+
+          <a href="access.html" class="nav-card">
+            <div class="nav-card-icon">📍</div>
+            <div>
+              <h3>アクセス・診療時間</h3>
+              <p>天下茶屋駅すぐの所在地、詳細なスケジュール表 ›</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ご受診・ご予約について ＆ 発熱症状のある方へ -->
-    <section class="section" style="padding-bottom: 20px; padding-top: 20px;">
+    <section class="section" style="padding-top: 20px; padding-bottom: 20px;">
       <div class="container">
         <div class="grid-2" style="gap: 24px;">
           <div class="content-block" style="margin-bottom: 0; border-color: var(--primary);">
@@ -212,17 +165,16 @@
 
           <div class="content-block" style="margin-bottom: 0; border-color: var(--danger); background-color: #fff9f9;">
             <h3 style="font-size: 1.2rem; margin-bottom: 14px; color: var(--danger); border-left-color: var(--danger);">🌡️ 発熱症状のある方へ（重要）</h3>
-            <p style="font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px;">
+            <p style="font-size: 0.92rem; line-height: 1.7; margin-bottom: 14px;">
               <strong>3日以内に37.5℃以上の発熱がある方</strong>は、院内感染防止および個室対応となるため、通常の診察枠ではなく<strong>「発熱外来」の予約</strong>が必要となります。
             </p>
             <div style="text-align: right;">
-              <a href="#" class="btn btn-reserve js-open-reserve-navi" style="font-size: 0.88rem; padding: 8px 18px;">発熱外来のWEB予約 ›</a>
+              <a href="#fever-reserve" class="btn btn-reserve js-fever-link" style="font-size: 0.88rem; padding: 8px 18px;">発熱外来のWEB予約 ›</a>
             </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- 共通フッター -->

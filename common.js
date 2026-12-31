@@ -6,7 +6,8 @@
 const CLINIC_CONFIG = {
   clinicName: "天下茶屋駅前クリニック",
   corpName: "医療法人社団適塾会",
-  directorName: "伊東　友好",
+  directorName: "伊東 友好",
+  chairmanName: "岸野 文一郎",
   zipCode: "〒557-0041",
   address: "大阪府大阪市西成区岸里1-1-4",
   accessNote: "南海・大阪メトロ「天下茶屋駅」すぐ",
@@ -22,15 +23,14 @@ const CLINIC_CONFIG = {
   mainClinicAddress: "〒532-0023 大阪府大阪市淀川区十三東2丁目9-10 十三駅前医療ビル2階",
 
   // ★ご指定の各予約URL
-  reserveUrl: "#reserve",     
-  feverUrl: "#fever-reserve", // 発熱外来URL
-  shoshinUrl: "#shoshin",     // 初診URL
-  saisinUrl: "#saisin",       // 再診URL
-  kenkoUrl: "#kenko-reserve", // 健診URL
+  reserveUrl: "#reserve",
+  feverUrl: "#fever-reserve",     // 発熱外来URL
+  shoshinUrl: "#shoshin",         // 初診URL
+  saisinUrl: "#saisin",           // 再診URL
+  kenkoUrl: "#kenko-reserve",     // 健診URL
   vaccineUrl: "#vaccine-reserve", // ワクチンURL
 
   // ★お知らせ用 GoogleスプレッドシートのCSV公開URL
-  // ※空欄（""）の場合は同階層の news.csv を読み込みます
   newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDP-e2qg4jIVKhiEcHhfM3CHGKzyJdCCpxFBjNnJl9psjpOdzIr1Ck2vSSXNBy_F7iGuqPaSLOLN3B/pub?gid=0&single=true&output=csv"
 };
 
@@ -41,10 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
   renderFooter();
   renderMobileBar();
-  initReservationModal(); 
+  initReservationModal();
   bindDynamicLinks();
   initLegalTabs();
-  initNewsLoader(); // ★お知らせCSV自動読み込みの初期化
+  initNewsLoader();
 });
 
 // 現在のファイル名を取得してナビのアクティブ状態を判定
@@ -54,35 +54,34 @@ function getCurrentPage() {
   return page === "" ? "index.html" : page;
 }
 
-// 1. 共通ヘッダーの描画（PC版：ドロップダウン付きメニュー / スマホ版：下段クイックナビ）
+// 1. 共通ヘッダーの描画
 function renderHeader() {
   const headerPlaceholder = document.getElementById("common-header");
   if (!headerPlaceholder) return;
 
+  const currentPage = getCurrentPage();
+  const active = (page) => (currentPage === page ? " active" : "");
+
   headerPlaceholder.innerHTML = `
     <header class="site-header">
-      <div class="header-inner" style="display: flex; flex-direction: column; align-items: stretch; padding: 8px 16px;">
-        <!-- 上段：ロゴとPC用メニュー、WEB予約ボタン -->
-        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-          
-          <!-- 左側：logo.png画像 ＋ クリニック名（横並び） -->
+      <div class="header-inner">
+        <div class="header-top-row">
           <div class="site-logo">
-            <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-              <img src="images/logo.png" alt="天下茶屋駅前クリニック ロゴ" style="height: 40px; width: auto; object-fit: contain; flex-shrink: 0; border-radius: 4px;">
-              <div style="display: flex; flex-direction: column; justify-content: center;">
-                <span class="logo-sub" style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; line-height: 1.1; white-space: nowrap;">${CLINIC_CONFIG.corpName}｜南海・天下茶屋駅すぐ</span>
-                <span class="logo-main" style="font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); line-height: 1.2; white-space: nowrap;">${CLINIC_CONFIG.clinicName}</span>
+            <a href="index.html">
+              <img src="images/logo.png" alt="${CLINIC_CONFIG.clinicName} ロゴ">
+              <div class="logo-text-wrap">
+                <span class="logo-sub">${CLINIC_CONFIG.corpName}｜南海・天下茶屋駅すぐ</span>
+                <span class="logo-main">${CLINIC_CONFIG.clinicName}</span>
               </div>
             </a>
           </div>
 
-          <!-- 中央〜右側：PC用ナビゲーション（スマホでは非表示） -->
-          <nav class="header-nav" style="display: none;">
+          <nav class="header-nav" aria-label="メインナビゲーション">
             <ul class="nav-list">
-              <li class="nav-item"><a href="index.html" class="nav-link">🏠 HOME</a></li>
-              <li class="nav-item"><a href="staff.html" class="nav-link">👨‍⚕️ 院長紹介</a></li>
+              <li class="nav-item"><a href="index.html" class="nav-link${active("index.html")}">🏠 HOME</a></li>
+              <li class="nav-item"><a href="staff.html" class="nav-link${active("staff.html")}">👨‍⚕️ 院長紹介</a></li>
               <li class="nav-item">
-                <a href="service.html" class="nav-link">🩺 診療内容 ▾</a>
+                <a href="service.html" class="nav-link${active("service.html")}">🩺 診療内容 ▾</a>
                 <ul class="dropdown-menu">
                   <li><a href="service.html#fever">🌡️ 発熱外来</a></li>
                   <li><a href="service.html#lifestyle">🩺 生活習慣病</a></li>
@@ -91,45 +90,26 @@ function renderHeader() {
                   <li><a href="service.html#checkup">📋 健康診断・検査</a></li>
                 </ul>
               </li>
-              <li class="nav-item"><a href="guide.html" class="nav-link">📋 受診案内</a></li>
-              <li class="nav-item"><a href="access.html" class="nav-link">📍 アクセス</a></li>
+              <li class="nav-item"><a href="guide.html" class="nav-link${active("guide.html")}">📋 受診案内</a></li>
+              <li class="nav-item"><a href="access.html" class="nav-link${active("access.html")}">📍 アクセス</a></li>
             </ul>
           </nav>
 
-          <!-- 右側：WEB予約ボタン（PC版のみ表示、スマホではCSSで非表示） -->
-          <div class="header-cta" style="flex-shrink: 0;">
-            <a href="#" class="btn btn-reserve js-open-reserve-navi" style="padding: 8px 14px; font-size: 0.8rem;">📅 WEB予約</a>
+          <div class="header-cta">
+            <a href="#" class="btn btn-reserve js-open-reserve-navi">📅 WEB予約</a>
           </div>
-
         </div>
 
-        <!-- 下段：スマホ用クイックアイコンナビ（PC版では非表示） -->
-        <div class="mobile-quick-nav" style="display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; border-top: 1px solid var(--border-color); margin-top: 6px; white-space: nowrap;">
-          <a href="staff.html" style="font-size: 0.75rem; background: var(--primary-light); color: var(--primary-dark); padding: 4px 10px; border-radius: 4px; font-weight: 700;">👨‍⚕️ 院長紹介</a>
-          <a href="service.html" style="font-size: 0.75rem; background: var(--primary-light); color: var(--primary-dark); padding: 4px 10px; border-radius: 4px; font-weight: 700;">🩺 診療内容</a>
-          <a href="guide.html" style="font-size: 0.75rem; background: var(--primary-light); color: var(--primary-dark); padding: 4px 10px; border-radius: 4px; font-weight: 700;">📋 受診案内</a>
-          <a href="access.html" style="font-size: 0.75rem; background: var(--primary-light); color: var(--primary-dark); padding: 4px 10px; border-radius: 4px; font-weight: 700;">📍 アクセス</a>
+        <div class="mobile-quick-nav" aria-label="モバイルクイックナビ">
+          <a href="staff.html">👨‍⚕️ 院長紹介</a>
+          <a href="service.html">🩺 診療内容</a>
+          <a href="guide.html">📋 受診案内</a>
+          <a href="access.html">📍 アクセス</a>
+          <a href="about.html#legal">⚖️ 法定掲示</a>
         </div>
       </div>
     </header>
   `;
-
-  // 画面幅に応じてPC用ナビとスマホ用クイックナビの表示を切り替える制御
-  const mediaQuery = window.matchMedia("(min-width: 961px)");
-  const navEl = headerPlaceholder.querySelector(".header-nav");
-  const mobileNavEl = headerPlaceholder.querySelector(".mobile-quick-nav");
-
-  function handleScreenChange(e) {
-    if (e.matches) {
-      if (navEl) navEl.style.display = "flex";
-      if (mobileNavEl) mobileNavEl.style.display = "none";
-    } else {
-      if (navEl) navEl.style.display = "none";
-      if (mobileNavEl) mobileNavEl.style.display = "flex";
-    }
-  }
-  mediaQuery.addEventListener("change", handleScreenChange);
-  handleScreenChange(mediaQuery);
 }
 
 // 2. 共通フッターの描画
@@ -208,32 +188,44 @@ function renderMobileBar() {
   initMenuModal();
 }
 
-// スマホ用「メニュー一覧」ポップアップモーダルの初期化
+// スマホ用「メニュー一覧」ポップアップモーダル
 function initMenuModal() {
   const modalWrap = document.createElement("div");
   modalWrap.id = "site-menu-modal";
   modalWrap.style.cssText = `
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(12, 56, 47, 0.65); backdrop-filter: blur(6px); z-index: 2000; justify-content: center; align-items: flex-end;
+    display: none; position: fixed; inset: 0;
+    background: rgba(12, 56, 47, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 2000; justify-content: center; align-items: flex-end;
   `;
 
   modalWrap.innerHTML = `
-    <div style="background: #ffffff; width: 100%; max-height: 80vh; border-radius: 20px 20px 0 0; padding: 32px 24px; box-shadow: 0 -10px 30px rgba(0,0,0,0.2); overflow-y: auto; position: relative;">
-      <button id="menu-close-btn" style="position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #718096;">✕</button>
-      
-      <div style="text-align: center; margin-bottom: 24px;">
-        <span style="font-size: 0.78rem; font-weight: 700; color: #127a62; letter-spacing: 0.15em; text-transform: uppercase;">Site Menu</span>
-        <h3 style="font-size: 1.3rem; color: #0c5241; margin-top: 4px; font-weight: 800;">メニュー一覧</h3>
+    <div style="background: #ffffff; width: 100%; max-height: 85vh; border-radius: 20px 20px 0 0; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0,0,0,0.2); overflow-y: auto; position: relative;">
+      <button id="menu-close-btn" aria-label="メニューを閉じる" style="position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #718096;">✕</button>
+
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span style="font-size: 0.75rem; font-weight: 700; color: #127a62; letter-spacing: 0.15em; text-transform: uppercase;">Site Menu</span>
+        <h3 style="font-size: 1.25rem; color: #0c5241; margin-top: 4px; font-weight: 800;">メニュー一覧</h3>
       </div>
 
-      <ul style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px;">
-        <li><a href="index.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">🏠 HOME（トップページ）</a></li>
-        <li><a href="staff.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">👨‍⚕️ 院長・スタッフ紹介</a></li>
-        <li><a href="service.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">🩺 診療内容（発熱外来・生活習慣病など）</a></li>
-        <li><a href="guide.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">📋 受診予定の方へ（持ち物・最終受付）</a></li>
-        <li><a href="access.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">📍 アクセス・診療時間</a></li>
-        <li><a href="about.html" style="display: block; padding: 14px 18px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 1rem;">🏥 クリニックについて・法定掲示</a></li>
+      <ul style="display: flex; flex-direction: column; gap: 10px;">
+        <li><a href="index.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">🏠 HOME（トップページ）</a></li>
+        <li><a href="staff.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">👨‍⚕️ 院長・スタッフ紹介</a></li>
+        <li><a href="service.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">🩺 診療内容（発熱外来・生活習慣病など）</a></li>
+        <li><a href="guide.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">📋 受診予定の方へ（持ち物・最終受付）</a></li>
+        <li><a href="access.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">📍 アクセス・診療時間</a></li>
+        <li><a href="about.html" style="display: block; padding: 14px 16px; background: #f7fafc; border-radius: 10px; font-weight: 700; color: #2d3748; font-size: 0.96rem;">🏥 院内ギャラリー・クリニックについて</a></li>
       </ul>
+
+      <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+        <div style="font-size: 0.8rem; font-weight: 700; color: #718096; margin-bottom: 10px;">法定掲示・規約類</div>
+        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <li><a href="about.html?tab=shisetsu#legal" style="display: block; padding: 10px 12px; background: #e6f4f1; border-radius: 8px; font-weight: 700; color: #0c5241; font-size: 0.82rem; text-align: center;">施設基準・掲示</a></li>
+          <li><a href="about.html?tab=tokushoho#legal" style="display: block; padding: 10px 12px; background: #e6f4f1; border-radius: 8px; font-weight: 700; color: #0c5241; font-size: 0.82rem; text-align: center;">特商法表記</a></li>
+          <li><a href="about.html?tab=privacy#legal" style="display: block; padding: 10px 12px; background: #e6f4f1; border-radius: 8px; font-weight: 700; color: #0c5241; font-size: 0.82rem; text-align: center;">プライバシー</a></li>
+          <li><a href="about.html?tab=terms#legal" style="display: block; padding: 10px 12px; background: #e6f4f1; border-radius: 8px; font-weight: 700; color: #0c5241; font-size: 0.82rem; text-align: center;">利用規約</a></li>
+          <li style="grid-column: 1 / -1;"><a href="about.html?tab=ai-policy#legal" style="display: block; padding: 10px 12px; background: #e6f4f1; border-radius: 8px; font-weight: 700; color: #0c5241; font-size: 0.82rem; text-align: center;">個人情報利用目的・AIカルテ作成補助</a></li>
+        </ul>
+      </div>
     </div>
   `;
   document.body.appendChild(modalWrap);
@@ -251,22 +243,23 @@ function initMenuModal() {
   });
 }
 
-// 4. 予約ナビ（スタイリッシュなボタンデザイン）
+// 4. 予約ナビモーダル
 function initReservationModal() {
   const modalWrap = document.createElement("div");
   modalWrap.id = "reserve-navi-modal";
   modalWrap.style.cssText = `
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(12, 56, 47, 0.65); backdrop-filter: blur(6px); z-index: 2000; justify-content: center; align-items: center; padding: 24px;
+    display: none; position: fixed; inset: 0;
+    background: rgba(12, 56, 47, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 2000; justify-content: center; align-items: center; padding: 16px;
   `;
 
   modalWrap.innerHTML = `
-    <div style="background: #ffffff; width: 100%; max-width: 680px; border-radius: 16px; padding: 48px 44px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto;">
-      <button id="navi-close-btn" style="position: absolute; top: 22px; right: 26px; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #718096;">✕</button>
-      
-      <div style="margin-bottom: 32px; text-align: center;">
-        <span style="font-size: 0.85rem; font-weight: 700; color: #127a62; letter-spacing: 0.2em; text-transform: uppercase;">Reservation Navi</span>
-        <h3 style="font-size: 1.6rem; color: #0c5241; margin-top: 6px; font-weight: 800;">WEB予約ご案内ナビ</h3>
+    <div style="background: #ffffff; width: 100%; max-width: 600px; border-radius: 16px; padding: 36px 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto;">
+      <button id="navi-close-btn" aria-label="予約ナビを閉じる" style="position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #718096;">✕</button>
+
+      <div style="margin-bottom: 24px; text-align: center;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: #127a62; letter-spacing: 0.2em; text-transform: uppercase;">Reservation Navi</span>
+        <h3 style="font-size: 1.45rem; color: #0c5241; margin-top: 6px; font-weight: 800;">WEB予約ご案内ナビ</h3>
       </div>
 
       <div id="navi-step-container"></div>
@@ -292,11 +285,11 @@ function initReservationModal() {
     let html = "";
     let backStep = historyState;
 
-    switch(stepId) {
+    switch (stepId) {
       case "top":
         html = `
-          <p style="font-weight: 700; color: #2d3748; margin-bottom: 24px; text-align: center; font-size: 1.15rem;">ご希望の予約項目を選択してください。</p>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <p style="font-weight: 700; color: #2d3748; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">ご希望の予約項目を選択してください。</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
             <button class="navi-option-btn" onclick="openStep('shisatsu_q1')"><span>🏥 診察のご予約</span></button>
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.kenkoUrl}'"><span>📋 健康診断のご予約</span></button>
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.vaccineUrl}'"><span>💉 ワクチン接種のご予約</span></button>
@@ -306,11 +299,11 @@ function initReservationModal() {
 
       case "shisatsu_q1":
         html = `
-          <div style="margin-bottom: 24px; text-align: center;">
-            <p style="font-size: 1.1rem; font-weight: 700; color: #2d3748; line-height: 1.7; margin-bottom: 8px;">3日以内に37.5℃を超える発熱がありますか？</p>
-            <p style="font-size: 1.1rem; font-weight: 700; color: #2d3748; line-height: 1.7;">またはインフルエンザ・コロナの抗原検査を希望しますか？</p>
+          <div style="margin-bottom: 20px; text-align: center;">
+            <p style="font-size: 1.02rem; font-weight: 700; color: #2d3748; line-height: 1.65; margin-bottom: 6px;">3日以内に37.5℃を超える発熱がありますか？</p>
+            <p style="font-size: 1.02rem; font-weight: 700; color: #2d3748; line-height: 1.65;">またはインフルエンザ・コロナの抗原検査を希望しますか？</p>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
             <button class="navi-option-btn primary" onclick="location.href='${CLINIC_CONFIG.feverUrl}'"><span>🌡️ はい（発熱外来 または 抗原検査）</span></button>
             <button class="navi-option-btn" onclick="openStep('shisatsu_hatsunetsu_no', 'top')"><span>✨ いいえ（通常診療）</span></button>
           </div>
@@ -320,8 +313,8 @@ function initReservationModal() {
 
       case "shisatsu_hatsunetsu_no":
         html = `
-          <p style="font-weight: 700; color: #2d3748; margin-bottom: 24px; text-align: center; font-size: 1.15rem;">当院へ初めて受診されますか？</p>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <p style="font-weight: 700; color: #2d3748; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">当院へ初めて受診されますか？</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.shoshinUrl}'"><span>👋 初めて受診します（初診）</span></button>
             <button class="navi-option-btn" onclick="openStep('shisatsu_riin_check', 'shisatsu_q1')"><span>🏥 以前に来院したことがある</span></button>
           </div>
@@ -331,8 +324,8 @@ function initReservationModal() {
 
       case "shisatsu_riin_check":
         html = `
-          <p style="font-weight: 700; color: #2d3748; margin-bottom: 24px; text-align: center; font-size: 1.15rem;">現在の通院状況についてお選びください。</p>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <p style="font-weight: 700; color: #2d3748; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">現在の通院状況についてお選びください。</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.saisinUrl}'"><span>🔄 はい（定期通院中）</span></button>
             <button class="navi-option-btn" onclick="openStep('shisatsu_month_check', 'shisatsu_hatsunetsu_no')"><span>💭 いいえ（定期通院ではない）</span></button>
           </div>
@@ -342,8 +335,8 @@ function initReservationModal() {
 
       case "shisatsu_month_check":
         html = `
-          <p style="font-weight: 700; color: #2d3748; margin-bottom: 24px; text-align: center; font-size: 1.15rem;">前回の来院から1ヶ月以上空いていますか？</p>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <p style="font-weight: 700; color: #2d3748; margin-bottom: 20px; text-align: center; font-size: 1.05rem;">前回の来院から1ヶ月以上空いていますか？</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.shoshinUrl}'"><span>📅 はい（1ヶ月以上空いている）</span></button>
             <button class="navi-option-btn" onclick="location.href='${CLINIC_CONFIG.saisinUrl}'"><span>⚡ いいえ（1ヶ月以内である）</span></button>
           </div>
@@ -354,9 +347,9 @@ function initReservationModal() {
 
     if (backStep) {
       html += `
-        <div style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+        <div style="margin-top: 28px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 16px;">
           <button onclick="openStep('${backStep}')" style="background: none; border: none; color: #127a62; font-weight: 700; font-size: 0.95rem; cursor: pointer;">‹ 戻る</button>
-          <button onclick="openStep('top')" style="background: none; border: none; color: #718096; font-size: 0.92rem; cursor: pointer;">最初からやり直す</button>
+          <button onclick="openStep('top')" style="background: none; border: none; color: #718096; font-size: 0.9rem; cursor: pointer;">最初からやり直す</button>
         </div>
       `;
     }
@@ -371,6 +364,9 @@ function bindDynamicLinks() {
   });
   document.querySelectorAll(".js-tel-text").forEach((el) => {
     el.textContent = CLINIC_CONFIG.telDisplay;
+  });
+  document.querySelectorAll(".js-fever-link").forEach((el) => {
+    el.setAttribute("href", CLINIC_CONFIG.feverUrl);
   });
 }
 
@@ -394,7 +390,7 @@ function initLegalTabs() {
   if (targetTab) { activateTab(targetTab); }
 }
 
-// 7. お知らせCSV読み込み（Googleスプレッドシート公開CSV対応・カンマ/改行対応）
+// 7. お知らせCSV読み込み（Googleスプレッドシート公開CSV対応）
 function initNewsLoader() {
   const container = document.getElementById("news-list-container");
   if (!container) return;
@@ -403,7 +399,6 @@ function initNewsLoader() {
     ? CLINIC_CONFIG.newsCsvUrl.trim()
     : "news.csv";
 
-  // キャッシュ対策（更新がすぐ反映されるようにする）
   const separator = baseUrl.includes("?") ? "&" : "?";
   const fetchUrl = `${baseUrl}${separator}_t=${Date.now()}`;
 
@@ -500,7 +495,7 @@ function parseCsv(text) {
   return rows;
 }
 
-// HTMLエスケープ（意図しないタグ崩れ・XSS対策）
+// HTMLエスケープ
 function escapeHtml(str) {
   return str
     .replace(/&/g, "&amp;")
