@@ -23,16 +23,16 @@ const CLINIC_CONFIG = {
   mainClinicAddress: "〒532-0023 大阪府大阪市淀川区十三東2丁目9-10 十三駅前医療ビル2階",
 
   // ★ご指定の各予約URL
-  reserveUrl: "https://yodogawa-cl.com/reserve/",
-  feverUrl: "https://yodogawa-cl.com/fever-reserve/",     // 発熱外来URL
-  shoshinUrl: "https://yodogawa-cl.com/shoshin/",         // 初診URL
-  saisinUrl: "https://yodogawa-cl.com/saisin/",           // 再診URL
-  kenkoUrl: "https://yodogawa-cl.com/kenko-reserve/",     // 健診URL
-  vaccineUrl: "https://yodogawa-cl.com/vaccine-reserve/", // ワクチンURL
+  reserveUrl: "#reserve",
+  feverUrl: "#fever-reserve",     // 発熱外来URL
+  shoshinUrl: "#shoshin",         // 初診URL
+  saisinUrl: "#saisin",           // 再診URL
+  kenkoUrl: "#kenko-reserve",     // 健診URL
+  vaccineUrl: "#vaccine-reserve", // ワクチンURL
 
   // ★採用応募用URL（本番URLが決まったらここを書き換えてください）
-  lineApplyUrl: "https://lin.ee/vfMCRdt",    // 公式LINE URL
-  formApplyUrl: "https://nebula-glass-f60.notion.site/19e43248bcb580d4964cc2e59e3382ea?pvs=105",    // 応募フォームURL
+  lineApplyUrl: "#line-apply",    // 公式LINE URL
+  formApplyUrl: "#form-apply",    // 応募フォームURL
 
   // ★お知らせ用 GoogleスプレッドシートのCSV公開URL
   newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDP-e2qg4jIVKhiEcHhfM3CHGKzyJdCCpxFBjNnJl9psjpOdzIr1Ck2vSSXNBy_F7iGuqPaSLOLN3B/pub?gid=0&single=true&output=csv"
@@ -46,13 +46,14 @@ const SVG_ICONS = {
 };
 
 /**
- * 共通ヘッダー・フッター・スマホ固定バー・予約ナビの初期化
+ * 共通ヘッダー・フッター・スマホ固定バー・予約ナビ・お知らせ詳細モーダルの初期化
  */
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
   renderFooter();
   renderMobileBar();
   initReservationModal();
+  initNewsModal();
   bindDynamicLinks();
   initLegalTabs();
   initNewsLoader();
@@ -366,6 +367,63 @@ function initReservationModal() {
   };
 }
 
+// 4-2. お知らせ詳細ポップアップモーダル
+let NEWS_ITEMS_DATA = [];
+
+function initNewsModal() {
+  const modalWrap = document.createElement("div");
+  modalWrap.id = "news-detail-modal";
+  modalWrap.style.cssText = `
+    display: none; position: fixed; inset: 0;
+    background: rgba(7, 56, 44, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 2100; justify-content: center; align-items: center; padding: 16px;
+  `;
+
+  modalWrap.innerHTML = `
+    <div style="background: #ffffff; width: 100%; max-width: 600px; border-radius: 4px; padding: 36px 28px 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.22); position: relative; max-height: 85vh; overflow-y: auto;">
+      <button id="news-modal-close-btn" aria-label="閉じる" style="position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">✕</button>
+
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <span id="news-modal-date" style="font-size: 0.86rem; color: #64748b; font-weight: 500;"></span>
+        <span id="news-modal-tag" class="news-tag"></span>
+      </div>
+
+      <h3 id="news-modal-title" style="font-family: 'Shippori Mincho', serif; font-size: 1.3rem; color: #0c5241; font-weight: 700; line-height: 1.5; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e0d8;"></h3>
+
+      <div id="news-modal-body" style="font-size: 0.94rem; line-height: 1.85; color: #2d3748; white-space: pre-wrap;"></div>
+
+      <div style="margin-top: 24px; text-align: center; border-top: 1px solid #e2e0d8; padding-top: 16px;">
+        <button type="button" id="news-modal-close-bottom" class="btn btn-primary" style="padding: 10px 36px;">閉じる</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modalWrap);
+
+  const closeModal = () => { modalWrap.style.display = "none"; };
+  document.getElementById("news-modal-close-btn").addEventListener("click", closeModal);
+  document.getElementById("news-modal-close-bottom").addEventListener("click", closeModal);
+  modalWrap.addEventListener("click", (e) => { if (e.target === modalWrap) closeModal(); });
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".js-open-news-detail");
+    if (trigger) {
+      e.preventDefault();
+      const idx = parseInt(trigger.dataset.newsIndex, 10);
+      const item = NEWS_ITEMS_DATA[idx];
+      if (!item) return;
+
+      document.getElementById("news-modal-date").textContent = item.date;
+      const tagEl = document.getElementById("news-modal-tag");
+      tagEl.textContent = item.category;
+      tagEl.className = item.category === "重要" ? "news-tag important" : "news-tag";
+      document.getElementById("news-modal-title").textContent = item.text;
+      document.getElementById("news-modal-body").textContent = item.detail;
+
+      modalWrap.style.display = "flex";
+    }
+  });
+}
+
 // 5. 動的リンク置換（電話番号・発熱外来・採用応募）
 function bindDynamicLinks() {
   document.querySelectorAll(".js-tel-link").forEach((el) => {
@@ -413,7 +471,7 @@ function initLegalTabs() {
   if (targetTab) { activateTab(targetTab); }
 }
 
-// 7. お知らせCSV読み込み（Googleスプレッドシート公開CSV対応）
+// 7. お知らせCSV読み込み（Googleスプレッドシート公開CSV対応・詳細ポップアップ対応）
 function initNewsLoader() {
   const container = document.getElementById("news-list-container");
   if (!container) return;
@@ -432,6 +490,7 @@ function initNewsLoader() {
     })
     .then(csvText => {
       const rows = parseCsv(csvText);
+      NEWS_ITEMS_DATA = [];
       let html = "";
 
       for (let i = 1; i < rows.length; i++) {
@@ -442,15 +501,27 @@ function initNewsLoader() {
         const category = (cols[1] || "").trim();
         const text = (cols[2] || "").trim();
         const url = (cols[3] || "").trim();
+        const detail = (cols[4] || "").trim();
 
         if (!date || !text) continue;
+
+        const itemIndex = NEWS_ITEMS_DATA.length;
+        NEWS_ITEMS_DATA.push({ date, category, text, url, detail });
 
         let tagClass = "news-tag";
         if (category === "重要") { tagClass += " important"; }
 
-        const textHtml = (url && url !== "#")
-          ? `<a href="${escapeHtml(url)}" class="news-text" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`
-          : `<span class="news-text">${escapeHtml(text)}</span>`;
+        let textHtml = "";
+        if (detail !== "") {
+          // E列（詳細）がある場合はポップアップを開く
+          textHtml = `<a href="#" class="news-text js-open-news-detail" data-news-index="${itemIndex}" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`;
+        } else if (url && url !== "#") {
+          // 詳細が空欄で、URLがある場合のみリンクにする
+          textHtml = `<a href="${escapeHtml(url)}" class="news-text" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`;
+        } else {
+          // 両方空欄なら通常のテキスト
+          textHtml = `<span class="news-text">${escapeHtml(text)}</span>`;
+        }
 
         html += `
           <li>
