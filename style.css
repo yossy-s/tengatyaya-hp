@@ -529,7 +529,7 @@ img {
 }
 
 /* ===================================================
-   トップページ：スリム NOTICE（お知らせ）バー
+   トップページ：スリム NOTICE（お知らせ・3件分表示＋スクロール）
 =================================================== */
 .notice-bar-section {
   background-color: var(--bg-surface);
@@ -558,7 +558,7 @@ img {
 }
 
 .news-list {
-  max-height: 112px;
+  max-height: 148px; /* 3件分がちょうど収まる高さ */
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding-right: 10px;
@@ -584,7 +584,7 @@ img {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 14px;
-  padding: 4px 0;
+  padding: 6px 0;
 }
 
 .news-list li + li {

@@ -35,8 +35,7 @@ const CLINIC_CONFIG = {
   formApplyUrl: "https://nebula-glass-f60.notion.site/19e43248bcb580d4964cc2e59e3382ea?pvs=105",    // 応募フォームURL
 
   // ★お知らせ用 GoogleスプレッドシートのCSV公開URL
-  newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDP-e2qg4jIVKhiEcHhfM3CHGKzyJdCCpxFBjNnJl9psjpOdzIr1Ck2vSSXNBy_F7iGuqPaSLOLN3B/pub?gid=0&single=true&output=csv
-"
+  newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDP-e2qg4jIVKhiEcHhfM3CHGKzyJdCCpxFBjNnJl9psjpOdzIr1Ck2vSSXNBy_F7iGuqPaSLOLN3B/pub?gid=0&single=true&output=csv"
 };
 
 // 単色極細SVGアイコン定義
